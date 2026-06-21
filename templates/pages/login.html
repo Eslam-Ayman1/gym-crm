@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="py-5 bg-light min-vh-100 d-flex align-items-center">
+
+    <div class="container">
+        <div class="row justify-content-center">
+
+            <div class="col-lg-5">
+
+                <!-- Card -->
+                <div class="card border-0 shadow-lg rounded-4">
+
+                    <div class="card-body p-5">
+
+                        <!-- Header -->
+                        <div class="text-center mb-4">
+
+                            <div class="mb-3">
+                                <i class="fa-solid fa-right-to-bracket fa-3x text-primary"></i>
+                            </div>
+
+                            <h2 class="fw-bold">Welcome Back</h2>
+
+                            <p class="text-secondary">
+                                Login to access your Gym CRM dashboard
+                            </p>
+
+                        </div>
+
+                        <!-- Form -->
+                        <form method="post">
+                            {% csrf_token %}
+
+                            <div class="mb-3">
+                                {{ form.as_p }}
+                            </div>
+
+                            <button type="submit" class="btn btn-primary w-100 py-2">
+                                Login
+                            </button>
+                        </form>
+
+                        <!-- Extra options -->
+                        <div class="d-flex justify-content-between mt-3">
+
+                            <small>
+                                <a href="#" class="text-decoration-none text-secondary">
+                                    Forgot password?
+                                </a>
+                            </small>
+
+                            <small>
+                                <a href="{% url 'register' %}" class="text-decoration-none">
+                                    Create account
+                                </a>
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+{% endblock %}

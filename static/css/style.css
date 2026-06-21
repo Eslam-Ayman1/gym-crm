@@ -1,0 +1,38 @@
+:root {
+    --primary-color: #2563eb;
+    --dark-color: #0f172a;
+    --light-bg: #f8fafc;
+}
+
+body {
+    font-family: "Inter", sans-serif;
+    background-color: #ffffff;
+    color: #1e293b;
+}
+
+.section-padding {
+    padding: 100px 0;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    border: none;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+}
+
+.card {
+    border: none;
+    border-radius: 16px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.shadow-soft {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .08);
+}

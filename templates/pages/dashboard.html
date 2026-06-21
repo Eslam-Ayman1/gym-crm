@@ -1,0 +1,151 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <!-- HEADER -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2 class="fw-bold">Dashboard</h2>
+            <p class="text-muted">Gym CRM overview & analytics</p>
+        </div>
+
+        <a href="{% url 'logout' %}" class="btn btn-outline-danger">
+            Logout
+        </a>
+
+    </div>
+
+    <!-- STATS -->
+    <div class="row g-4 mb-4">
+
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 rounded-4 p-3">
+                <h6 class="text-muted">Total Members</h6>
+                <h2 class="fw-bold">{{ members_count }}</h2>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 rounded-4 p-3">
+                <h6 class="text-muted">Plans</h6>
+                <h2 class="fw-bold">{{ plans_count }}</h2>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 rounded-4 p-3">
+                <h6 class="text-muted">Subscriptions</h6>
+                <h2 class="fw-bold">{{ subscriptions_count }}</h2>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- TABLES -->
+    <div class="row g-4">
+
+        <!-- MEMBERS -->
+        <div class="col-lg-6">
+
+            <div class="card shadow-sm border-0 rounded-4">
+
+                <div class="card-header bg-white d-flex justify-content-between">
+                    <h5 class="mb-0">Members</h5>
+
+                    <a href="{% url 'member_add' %}" class="btn btn-sm btn-primary">
+                        + Add
+                    </a>
+                </div>
+
+                <div class="card-body">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Phone</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for member in recent_members %}
+                            <tr>
+                                <td>{{ member.full_name }}</td>
+                                <td>{{ member.phone }}</td>
+
+                                <td>
+                                    <form method="post" action="{% url 'member_delete' member.id %}">
+                                        {% csrf_token %}
+
+                                        <a href="{% url 'member_edit' member.id %}" class="btn btn-sm btn-warning">
+                                            Edit
+                                        </a>
+
+                                        <form method="post"
+                                            action="{% url 'member_delete' member.id %}?next={{ request.path }}">
+                                            {% csrf_token %}
+                                            <button class="btn btn-danger btn-sm">Delete</button>
+                                        </form>
+                                    </form>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- SUBSCRIPTIONS -->
+        <div class="col-lg-6">
+
+            <div class="card shadow-sm border-0 rounded-4">
+
+                <div class="card-header bg-white">
+                    <h5 class="mb-0">Active Subscriptions</h5>
+                </div>
+
+                <div class="card-body">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead>
+                            <tr>
+                                <th>Member</th>
+                                <th>Plan</th>
+                                <th>End</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for sub in active_subscriptions %}
+                            <tr>
+                                <td>{{ sub.member.full_name }}</td>
+                                <td>{{ sub.plan.name }}</td>
+                                <td>{{ sub.end_date }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <h2>Subscriptions</h2>
+
+    <table class="table">
+
+        <thead>
+            <tr>
+                <th>Member</th>
+                <th>Plan</th>
+                <th>Start</th>
+                <th>End</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for sub in subscriptions %}
+            <tr>
+                <td>{{ sub.member.full_name }}</td>
+                <td>{{ sub.plan.name }}</td>
+                <td>{{ sub.start_date }}</td>
+                <td>{{ sub.end_date }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,129 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="py-5 bg-dark text-white">
+    <div class="container py-5">
+        <div class="row align-items-center">
+
+            <!-- Left -->
+            <div class="col-lg-6">
+
+                <h1 class="display-5 fw-bold mb-4">
+                    Manage Your Gym Smarter, Faster, and Better
+                </h1>
+
+                <p class="lead text-secondary mb-4">
+                    All-in-one Gym CRM system for managing members,
+                    subscriptions, attendance, payments, and business growth.
+                </p>
+
+                <div class="d-flex gap-2">
+
+                    {% if user.is_authenticated %}
+
+                        <a href="{% url 'dashboard' %}" class="btn btn-primary btn-lg">
+                            Go to Dashboard
+                        </a>
+
+                    {% else %}
+
+                        <a href="{% url 'register' %}" class="btn btn-primary btn-lg">
+                            Start Free
+                        </a>
+
+                        <a href="{% url 'login' %}" class="btn btn-outline-light btn-lg">
+                            Login
+                        </a>
+
+                    {% endif %}
+
+                </div>
+
+                <p class="text-secondary mt-3 small">
+                    No credit card required • Setup in minutes
+                </p>
+
+            </div>
+
+            <!-- Right -->
+            <div class="col-lg-6 text-center mt-5 mt-lg-0">
+
+                <div class="bg-secondary rounded-4 p-5 shadow-lg">
+                    <i class="fa-solid fa-dumbbell fa-5x text-primary mb-3"></i>
+                    <h4>Gym CRM Dashboard</h4>
+                    <p class="text-light small">
+                        Track members, payments, and attendance in real time
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section class="py-5">
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Everything You Need to Run Your Gym</h2>
+            <p class="text-secondary">Simple, powerful, and built for gym owners</p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="card shadow-sm h-100 p-3">
+                    <h5>Members Management</h5>
+                    <p class="text-secondary">Add, edit, and track all gym members easily.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card shadow-sm h-100 p-3">
+                    <h5>Attendance Tracking</h5>
+                    <p class="text-secondary">Monitor daily check-ins and gym activity.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card shadow-sm h-100 p-3">
+                    <h5>Payments System</h5>
+                    <p class="text-secondary">Track subscriptions and payment history.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="py-5 bg-dark text-white text-center">
+    <div class="container">
+
+        <h2 class="fw-bold mb-3">
+            Ready to Upgrade Your Gym?
+        </h2>
+
+        <p class="text-secondary mb-4">
+            Start managing your gym professionally today
+        </p>
+
+        {% if not user.is_authenticated %}
+            <a href="{% url 'register' %}" class="btn btn-primary btn-lg">
+                Get Started
+            </a>
+        {% else %}
+            <a href="{% url 'dashboard' %}" class="btn btn-primary btn-lg">
+                Open Dashboard
+            </a>
+        {% endif %}
+
+    </div>
+</section>
+
+{% endblock %}

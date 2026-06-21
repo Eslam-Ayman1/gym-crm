@@ -1,0 +1,77 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark border-bottom sticky-top">
+    <div class="container py-2">
+
+        <!-- Brand -->
+        <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="{% url 'index' %}">
+            <i class="fa-solid fa-dumbbell text-primary"></i>
+            <span>Gym CRM</span>
+        </a>
+
+        <!-- Toggle -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Links -->
+        <div class="collapse navbar-collapse" id="navbarNav">
+
+            <!-- Left side -->
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-2">
+
+                {% if user.is_authenticated %}
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'dashboard' %}">
+                        <i class="fa-solid fa-chart-line me-1"></i>
+                        Dashboard
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'members' %}">
+                        <i class="fa-solid fa-users me-1"></i>
+                        Members
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#">
+                        <i class="fa-solid fa-credit-card me-1"></i>
+                        Payments
+                    </a>
+                </li>
+
+                {% endif %}
+
+            </ul>
+
+            <!-- Right side -->
+            <div class="d-flex align-items-center gap-2">
+
+                {% if user.is_authenticated %}
+
+                <span class="text-secondary small me-2">
+                    Hi, {{ user.username }}
+                </span>
+
+                <a href="{% url 'logout' %}" class="btn btn-outline-light btn-sm">
+                    Logout
+                </a>
+
+                {% else %}
+
+                <a href="{% url 'login' %}" class="btn btn-outline-light btn-sm">
+                    Login
+                </a>
+
+                <a href="{% url 'register' %}" class="btn btn-primary btn-sm">
+                    Get Started
+                </a>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+    </div>
+</nav>

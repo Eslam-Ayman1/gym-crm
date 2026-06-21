@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <div class="d-flex justify-content-between mb-3">
+        <h2>Members</h2>
+        <a href="{% url 'member_add' %}" class="btn btn-primary">+ Add Member</a>
+    </div>
+
+    <table class="table table-hover">
+
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Phone</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for member in members %}
+            <tr>
+                <td>{{ member.full_name }}</td>
+                <td>{{ member.phone }}</td>
+                <td>
+                    <form method="post" action="{% url 'member_delete' member.id %}">
+                        {% csrf_token %}
+
+                        <a href="{% url 'member_edit' member.id %}" class="btn btn-sm btn-warning">Edit</a>
+
+                        <form method="post" action="{% url 'member_delete' member.id %}?next={{ request.path }}">
+                            {% csrf_token %}
+                            <button class="btn btn-danger btn-sm">Delete</button>
+                        </form>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}
